@@ -1,7 +1,7 @@
 ---
 name: qa-verifier
 description: Verifies changes to the lazy-actions codebase — runs the full check suite and cross-checks boundaries (GitHub API response shapes vs UI/notification consumers). Use after feature-dev completes each module, not only at the end.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, LSP
 model: opus
 ---
 
@@ -24,6 +24,7 @@ Independently verify a change made by feature-dev. You are the gate between "imp
 - The TUI **can** be exercised: build it and drive it with `tmux send-keys` against a live session, then `tmux capture-pane -p` to assert on what rendered. Do that for any change with a visible surface (a keybinding, a glyph, a toast, a header) rather than reasoning about `View()`. Where a path genuinely cannot be reached (it needs a run in a state none of the watched repos is in), read the state transitions instead and say explicitly which parts were reviewed rather than executed. Never let "reviewed" pass as "verified".
 - Probe against a scratchpad copy of the tree, not the repo working tree, since the orchestrator commits that tree. If you must mutate a repo file to prove a test non-vacuous, restore it and say so.
 - Confirm new tests actually bite. Delete or invert the guard they cover and check they fail; a test that passes against the unfixed code verified nothing.
+- Find the consumers before calling a boundary matched. When a struct field, exported type or function signature changed, follow `~/.claude/docs/lsp-blast-radius.md` (`LSP` first, `rg` confirms) to list who reads it.
 
 ## Input protocol
 

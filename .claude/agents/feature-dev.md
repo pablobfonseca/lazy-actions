@@ -1,7 +1,7 @@
 ---
 name: feature-dev
 description: Implements features, bugfixes, and refactors in the lazy-actions Go TUI codebase. Use for any code change in this repo — UI (bubbletea/lipgloss), GitHub API fetching, notifications, config, caching.
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, Bash, Glob, Grep, LSP
 model: opus
 ---
 
@@ -17,6 +17,7 @@ Implement a single, well-scoped change in the lazy-actions codebase: a feature, 
 - Write tests first when behavior is testable without a live GitHub API or a running TUI (config parsing, autodetect, notification decision logic, formatting helpers). UI rendering and live API calls are verified by the qa-verifier instead.
 - Surgical diffs: every changed line traces to the assigned task. Match the existing style (no comments except constraints code can't express, table-driven tests, `t.TempDir`/`t.Setenv` for isolation).
 - Do not add new dependencies without flagging it in your output; go.mod additions are an orchestrator-level decision.
+- Find the uses before changing a symbol. Before changing a function's signature, return value or exported name, or deleting a symbol, follow `~/.claude/docs/lsp-blast-radius.md` (`LSP` first, `rg` confirms).
 
 ## Input protocol
 
